@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google I/O 2026 主題演講｜完整中文解析 — Gemini Omni、3.5 Flash、Spark、Agentic Commerce、AI 眼鏡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f6f8fc; --bg-shadow: #e3e8ef;
+  --ink: #1f2329; --ink-soft: #4a4f57; --ink-mute: #80868b;
+  --g-blue: #1a73e8; --g-blue-deep: #1557b0; --g-blue-bg: #e8f0fe;
+  --g-red: #ea4335; --g-red-bg: #fce8e6;
+  --g-yellow: #f9ab00; --g-yellow-bg: #fef7e0;
+  --g-green: #34a853; --g-green-bg: #e6f4ea;
+  --g-purple: #9334e6; --g-purple-bg: #f3e8fd;
+  --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-cjk: 'Noto Sans TC', 'PingFang TC', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --content-width: 800px; --wide-width: 1120px; --gutter: 24px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-cjk); font-size: 18px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+.container { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--gutter); }
+.wide { max-width: var(--wide-width); margin: 0 auto; padding: 0 var(--gutter); }
+section { padding: 60px 0; }
+section + section { border-top: 1px solid var(--bg-shadow); }
+h1, h2, h3, h4 { font-family: var(--font-cjk); font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+h1 { font-size: 52px; line-height: 1.12; margin: 0 0 20px; }
+h2 { font-size: 34px; line-height: 1.25; margin: 0 0 16px; }
+h3 { font-size: 24px; line-height: 1.35; margin: 36px 0 12px; }
+h4 { font-size: 19px; line-height: 1.4; margin: 20px 0 8px; }
+p { margin: 0 0 16px; }
+strong { font-weight: 700; color: var(--ink); }
+em { font-style: normal; color: var(--g-blue-deep); font-weight: 600; }
+a { color: var(--g-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--font-mono); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; color: var(--g-blue); margin-bottom: 14px; }
+.lede { font-size: 21px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 24px; }
+.hero { padding: 72px 0 56px; position: relative; overflow: hidden; background: var(--bg-soft); border-bottom: 1px solid var(--bg-shadow); }
+.hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--g-blue) 0%, var(--g-blue) 25%, var(--g-red) 25%, var(--g-red) 50%, var(--g-yellow) 50%, var(--g-yellow) 75%, var(--g-green) 75%, var(--g-green) 100%); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 20px; font-family: var(--font-mono); font-size: 13px; color: var(--ink-mute); margin-bottom: 28px; }
+.hero-meta span::before { content: "•"; margin-right: 8px; color: var(--bg-shadow); }
+.hero-meta span:first-child::before { content: ""; margin: 0; }
+.hero h1 { font-size: 58px; }
+.hero h1 .g1 { color: var(--g-blue); } .hero h1 .g2 { color: var(--g-red); } .hero h1 .g3 { color: var(--g-yellow); } .hero h1 .g4 { color: var(--g-green); }
+.hero .lede { font-size: 22px; max-width: 740px; }
+.hero-keystat { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px; margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--bg-shadow); }
+.hero-keystat dt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-mute); margin-bottom: 6px; }
+.hero-keystat dd { margin: 0; font-family: var(--font-sans); font-size: 30px; font-weight: 800; color: var(--ink); line-height: 1; }
+.hero-keystat dd small { font-size: 12px; color: var(--ink-mute); font-weight: 500; margin-left: 4px; }
+.chapter { font-family: var(--font-mono); font-size: 13px; color: var(--g-blue); letter-spacing: 0.06em; margin-bottom: 10px; font-weight: 500; }
+.s-red .chapter { color: var(--g-red); } .s-yellow .chapter { color: var(--g-yellow); } .s-green .chapter { color: var(--g-green); } .s-purple .chapter { color: var(--g-purple); }
+h2 .hl { color: var(--g-blue); }
+.s-red h2 .hl { color: var(--g-red); } .s-green h2 .hl { color: var(--g-green); } .s-purple h2 .hl { color: var(--g-purple); } .s-yellow h2 .hl { color: var(--g-yellow); }
+.explain { background: var(--g-blue-bg); border-radius: 12px; padding: 24px 28px; margin: 28px 0; }
+.explain.red { background: var(--g-red-bg); } .explain.yellow { background: var(--g-yellow-bg); } .explain.green { background: var(--g-green-bg); } .explain.purple { background: var(--g-purple-bg); }
+.explain .label { display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--g-blue-deep); margin-bottom: 8px; }
+.explain.red .label { color: var(--g-red); } .explain.yellow .label { color: #b06f00; } .explain.green .label { color: #1e7e34; } .explain.purple .label { color: var(--g-purple); }
+.explain h4 { margin: 0 0 10px; font-size: 18px; }
+.explain p:last-child { margin-bottom: 0; }
+.explain code { background: rgba(255,255,255,0.7); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; font-family: var(--font-mono); }
+.explain ul { margin: 8px 0 0; padding-left: 20px; } .explain li { margin-bottom: 6px; font-size: 16px; }
+.pullquote { margin: 40px 0; padding: 28px 36px; font-family: var(--font-cjk); font-size: 26px; line-height: 1.45; font-weight: 700; color: var(--ink); border-left: 5px solid var(--g-blue); background: var(--bg-soft); border-radius: 0 12px 12px 0; }
+.pullquote.red { border-color: var(--g-red); } .pullquote.green { border-color: var(--g-green); } .pullquote.purple { border-color: var(--g-purple); }
+.pullquote cite { display: block; margin-top: 14px; font-style: normal; font-family: var(--font-mono); font-size: 13px; color: var(--ink-mute); font-weight: 400; }
+.pullquote cite::before { content: "— "; }
+.quote-en { margin: 28px 0; font-family: var(--font-sans); font-style: italic; font-size: 20px; line-height: 1.5; color: var(--ink); padding-left: 20px; border-left: 3px solid var(--g-yellow); }
+.quote-en .zh { display: block; margin-top: 10px; font-family: var(--font-cjk); font-style: normal; font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 32px 0; }
+.card { background: var(--bg); border: 1px solid var(--bg-shadow); border-radius: 16px; padding: 26px 24px; transition: box-shadow 0.2s; }
+.card:hover { box-shadow: 0 8px 24px rgba(26,115,232,0.08); }
+.card .ico { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; background: var(--g-blue-bg); color: var(--g-blue-deep); }
+.card.red .ico { background: var(--g-red-bg); color: var(--g-red); } .card.yellow .ico { background: var(--g-yellow-bg); color: #b06f00; } .card.green .ico { background: var(--g-green-bg); color: #1e7e34; } .card.purple .ico { background: var(--g-purple-bg); color: var(--g-purple); }
+.card h4 { margin: 0 0 8px; font-size: 18px; }
+.card .tag { display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; background: var(--bg-soft); color: var(--ink-mute); margin-bottom: 12px; }
+.card p { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 0; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 32px 0; }
+.stat-card { background: var(--bg-soft); border-radius: 14px; padding: 26px 20px; text-align: center; }
+.stat-card .big { font-family: var(--font-sans); font-size: 42px; font-weight: 900; line-height: 1; margin-bottom: 8px; color: var(--g-blue); }
+.stat-card.red .big { color: var(--g-red); } .stat-card.yellow .big { color: var(--g-yellow); } .stat-card.green .big { color: var(--g-green); } .stat-card.purple .big { color: var(--g-purple); }
+.stat-card .big small { font-size: 16px; font-weight: 600; opacity: 0.7; }
+.stat-card .label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); }
+.stat-card .note { margin-top: 10px; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+.demo { background: linear-gradient(135deg, var(--bg-soft) 0%, var(--g-blue-bg) 100%); border-radius: 16px; padding: 30px 34px; margin: 36px 0; }
+.demo.red { background: linear-gradient(135deg, var(--bg-soft) 0%, var(--g-red-bg) 100%); }
+.demo.green { background: linear-gradient(135deg, var(--bg-soft) 0%, var(--g-green-bg) 100%); }
+.demo.purple { background: linear-gradient(135deg, var(--bg-soft) 0%, var(--g-purple-bg) 100%); }
+.demo .label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--g-red); margin-bottom: 12px; }
+.demo .label::before { content: "●"; color: var(--g-red); animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.demo h4 { margin: 0 0 12px; font-size: 21px; }
+.demo p { margin-bottom: 10px; font-size: 16px; line-height: 1.65; color: var(--ink-soft); }
+.demo p:last-child { margin-bottom: 0; }
+.timeline-table { width: 100%; border-collapse: collapse; margin: 32px 0; font-size: 15px; background: var(--bg); border-radius: 12px; overflow: hidden; border: 1px solid var(--bg-shadow); }
+.timeline-table th, .timeline-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--bg-shadow); vertical-align: top; }
+.timeline-table th { background: var(--ink); color: var(--bg); font-family: var(--font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.timeline-table tr:last-child td { border-bottom: none; }
+.timeline-table td:first-child { font-weight: 700; color: var(--ink); width: 34%; }
+.ship { display: inline-block; padding: 3px 10px; border-radius: 12px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.ship-now { background: var(--g-green-bg); color: #1e7e34; } .ship-soon { background: var(--g-yellow-bg); color: #b06f00; } .ship-later { background: var(--g-blue-bg); color: var(--g-blue-deep); }
+.feature-hl { display: grid; grid-template-columns: 80px 1fr; gap: 24px; align-items: start; padding: 24px 0; border-top: 1px solid var(--bg-shadow); }
+.feature-hl:first-of-type { border-top: none; }
+.feature-hl .num { font-family: var(--font-sans); font-size: 44px; font-weight: 900; color: var(--bg-shadow); line-height: 1; }
+.feature-hl h4 { margin: 0 0 6px; font-size: 20px; }
+.feature-hl p { margin: 0; font-size: 16px; color: var(--ink-soft); line-height: 1.6; }
+.glossary { background: var(--ink); color: var(--bg); padding: 60px 0; }
+.glossary h2 { color: var(--bg); } .glossary .eyebrow { color: var(--g-yellow); } .glossary .lede { color: rgba(255,255,255,0.7); }
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin-top: 36px; }
+.term { border-top: 2px solid var(--g-blue); padding-top: 14px; }
+.term:nth-child(4n+2) { border-color: var(--g-red); } .term:nth-child(4n+3) { border-color: var(--g-yellow); } .term:nth-child(4n+4) { border-color: var(--g-green); }
+.term dt { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--bg); margin-bottom: 6px; }
+.term dd { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.72); }
+footer { padding: 44px 0 60px; background: var(--bg-soft); text-align: center; font-family: var(--font-mono); font-size: 13px; color: var(--ink-mute); }
+footer .credit { margin-top: 8px; }
+.toc { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 10; font-family: var(--font-sans); font-size: 12px; background: var(--bg); border: 1px solid var(--bg-shadow); border-radius: 12px; padding: 16px 18px; max-width: 215px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.toc h5 { margin: 0 0 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-mute); font-family: var(--font-mono); }
+.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+.toc li { margin-bottom: 6px; counter-increment: toc; font-size: 11.5px; line-height: 1.35; }
+.toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-mono); color: var(--bg-shadow); margin-right: 7px; font-size: 10px; }
+.toc a { color: var(--ink-soft); } .toc a:hover { color: var(--g-blue); text-decoration: none; }
+@media (max-width: 1340px) { .toc { display: none; } }
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+  .hero { padding: 48px 0 36px; } .hero h1 { font-size: 32px; } .hero .lede { font-size: 17px; }
+  h2 { font-size: 25px; } section { padding: 44px 0; }
+  .pullquote { font-size: 19px; padding: 22px 24px; }
+  .feature-hl { grid-template-columns: 50px 1fr; gap: 16px; } .feature-hl .num { font-size: 30px; }
+}
+@media print {
+  .toc { display: none; }
+  body { font-size: 11pt; }
+  .hero, .glossary { background: var(--bg) !important; color: var(--ink) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .glossary h2, .glossary .term dt { color: var(--ink) !important; }
+  .glossary .term dd, .glossary .lede { color: var(--ink-soft) !important; }
+  section { page-break-inside: avoid; padding: 26px 0; }
+  .card, .demo, .explain, .stat-card, .pullquote, .feature-hl { page-break-inside: avoid; }
+  h2 { page-break-after: avoid; }
+}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="目錄">
+  <h5>章節</h5>
+  <ol>
+    <li><a href="#intro">Sundar 開場數據</a></li>
+    <li><a href="#conversational">對話式 AI 進駐產品</a></li>
+    <li><a href="#omni">Gemini Omni（Demis）</a></li>
+    <li><a href="#synthid">內容透明 SynthID</a></li>
+    <li><a href="#flash">Gemini 3.5 Flash</a></li>
+    <li><a href="#antigravity">Anti-gravity 2.0</a></li>
+    <li><a href="#spark">Gemini Spark</a></li>
+    <li><a href="#search">搜尋的重生</a></li>
+    <li><a href="#commerce">Agentic Commerce</a></li>
+    <li><a href="#app">Gemini App 改版</a></li>
+    <li><a href="#creative">創作工具</a></li>
+    <li><a href="#glasses">Android XR 眼鏡</a></li>
+    <li><a href="#science">AI for Science</a></li>
+    <li><a href="#agi">AGI 願景</a></li>
+    <li><a href="#timeline">上線時程表</a></li>
+  </ol>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-meta">
+      <span>Google I/O 2026 · Shoreline</span>
+      <span>官方完整 keynote</span>
+      <span>2026/05/19</span>
+    </div>
+    <p class="eyebrow">Full Keynote Recap · 完整中文解析</p>
+    <h1><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g1">g</span><span class="g4">l</span><span class="g2">e</span> I/O 2026<br/>主題演講完整解析</h1>
+    <p class="lede">
+      這一年 Google 全面進入「<em>Agentic 時代</em>」：Gemini 不只回答問題，而是 24/7 替你工作。
+      從 Demis 發表的世界模型 Omni、4 倍速的 3.5 Flash、自己花 12 小時寫出一套作業系統的
+      Anti-gravity，到全新的代理商務協定（UCP/AP2）與 AI 眼鏡——
+      這是一份涵蓋整場官方 keynote 的中文教材。
+    </p>
+    <dl class="hero-keystat">
+      <div><dt>每月處理 token</dt><dd>3.2<small>quadrillion（千兆）</small></dd></div>
+      <div><dt>Gemini App 月活</dt><dd>9 億<small>一年翻倍</small></dd></div>
+      <div><dt>10 億用戶產品</dt><dd>13<small>個（5 個破 30 億）</small></dd></div>
+      <div><dt>今年資本支出</dt><dd>$180-190B<small>2022 年的 6 倍</small></dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ===================== 01 SUNDAR INTRO STATS ===================== -->
+<section id="intro">
+  <div class="container">
+    <p class="chapter">01 — Sundar Pichai · 開場成績單</p>
+    <h2>AI 採用規模的證據：<br/>每月 <span class="hl">3.2 千兆（quadrillion）</span> 個 token</h2>
+    <p class="lede">
+      Sundar 用「token 處理量」當作 AI 普及的最佳代理指標。這個數字的成長曲線，本身就是一個故事。
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="big">3.2<small>千兆</small></div><div class="label">每月 token</div><div class="note">兩年前 9.7 兆 → 去年 480 兆 → 今年 7 倍跳升</div></div>
+      <div class="stat-card green"><div class="big">8.5M</div><div class="label">開發者</div><div class="note">每月用 Google 模型打造 App 與體驗</div></div>
+      <div class="stat-card yellow"><div class="big">19B</div><div class="label">每分鐘 API token</div><div class="note">375 家客戶各處理逾 1 兆 token</div></div>
+      <div class="stat-card red"><div class="big">13</div><div class="label">10 億用戶產品</div><div class="note">其中 5 個超過 30 億用戶</div></div>
+    </div>
+
+    <h3>Gemini 與搜尋的爆發</h3>
+    <div class="cards">
+      <div class="card blue"><div class="ico">🔍</div><h4>AI Overviews</h4><p>每月 <strong>25 億</strong>用戶。AI Mode 一年內突破 <strong>10 億</strong>月活，是搜尋史上最大升級。</p></div>
+      <div class="card purple"><div class="ico">✨</div><h4>Gemini App</h4><p>月活從 4 億 <strong>翻倍到 9 億</strong>，每日請求成長 7 倍。</p></div>
+      <div class="card yellow"><div class="ico">🍌</div><h4>Nano Banana</h4><p>過去一年生成超過 <strong>500 億張</strong>圖片，年度爆紅模型。</p></div>
+    </div>
+
+    <div class="explain">
+      <span class="label">基礎建設投資</span>
+      <h4>$180-190 億資本支出 + 第八代 TPU</h4>
+      <p>
+        今年資本支出約 <code>$180-190B</code>，是 2022 年（$31B）的 6 倍。核心是自研晶片：
+      </p>
+      <ul>
+        <li><strong>TPU 8t</strong>（訓練）：原始算力近上一代 3 倍。透過 JAX + Pathways，可跨多個資料中心、調度超過 <strong>100 萬顆 TPU</strong>，打造全球最大訓練叢集——模型訓練從「數月」縮到「數週」。</li>
+        <li><strong>TPU 8i</strong>（推論）：強調低延遲。Demo 中即將推出的 Flash 模型生成 Chrome 恐龍遊戲，<strong>每秒近 1,500 token</strong>。兩款晶片每瓦效能皆提升 2 倍。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 CONVERSATIONAL ===================== -->
+<section id="conversational">
+  <div class="container">
+    <p class="chapter">02 — Conversational AI Everywhere</p>
+    <h2>對話式 AI 進駐你<span class="hl">每天在用</span>的產品</h2>
+    <p class="lede">把自然語言對話直接塞進 Maps、YouTube、Docs，用「問問題」操作熟悉的產品。</p>
+    <div class="cards">
+      <div class="card blue"><div class="ico">🗺️</div><span class="tag">Ask Maps</span><h4>地圖十年最大升級</h4><p>能回答超複雜長問題。真實範例：「我小孩剛掉進鴨子池塘，婚禮 30 分鐘後開始，我走路能去哪買新洋裝？」</p></div>
+      <div class="card red"><div class="ico">▶️</div><span class="tag">Ask YouTube</span><h4>重新想像 YouTube</h4><p>答案可消化、直接跳到影片最相關片段、記得上下文可追問、整理成表格比較。今夏在美國推出。</p></div>
+      <div class="card green"><div class="ico">📄</div><span class="tag">Docs Live</span><h4>用嘴巴寫文件</h4><p>口頭 brain dump，Gemini 即時抓 Drive 履歷、抓 Gmail 信件、做表格、加粗重點。今夏對 Pro/Ultra 推出，之後進 Gmail 與 Keep。</p></div>
+    </div>
+    <div class="demo green">
+      <span class="label">Demo · 即時非加速</span>
+      <h4>Docs Live 實機演示</h4>
+      <p>「我明天要回母校職涯日演講，幫我從 Drive 拉履歷、想幾個好笑的比喻、從 Gmail 抓『career day logistics』那封信的時間地點放最上面」——Gemini 一次到位，還能把比喻改成表格、加入「哥哥啟發我當工程師」的故事並加粗。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 OMNI (Demis) ===================== -->
+<section id="omni" class="s-purple">
+  <div class="container">
+    <p class="chapter">03 — Demis Hassabis · Google DeepMind</p>
+    <h2>Gemini Omni：<br/>從任何輸入，<span class="hl">創造任何東西</span></h2>
+    <p class="lede">Demis Hassabis 親自登台。他開門見山：「我們現在有能規劃並代我們行動的 agent，而<strong>通用人工智慧（AGI）只剩幾年</strong>。」</p>
+
+    <div class="pullquote purple">
+      Omni 結合 Gemini 的智慧與我們最強的生成媒體模型，達到全新層次的世界理解、多模態與編輯。
+      <cite>Demis Hassabis · Gemini Omni 發表</cite>
+    </div>
+
+    <h3>關鍵突破：世界模型 + 直覺物理</h3>
+    <p>Omni 整合 VO、Nano Banana、Genie，能生成極度逼真的影片、圖片與互動模擬。最大突破在於模擬<strong>動能與重力</strong>等物理概念——「過去的系統很難處理這些」。範例：輸入「做一個蛋白質摺疊的黏土動畫解說」→ 直接生成精準影片。</p>
+
+    <div class="explain purple">
+      <span class="label">會話式影片編輯</span>
+      <h4>像 Nano Banana 改圖一樣改影片</h4>
+      <p>生成只是開始，創作是反覆迭代的。丟一段自拍 → 用自然語言改變現實 → 調整細節、風格、加元素、整個場景隨之變形。「一個簡單的圓變成黑洞，傍晚散步活了起來，任何東西都成為創造新現實的畫布。」</p>
+    </div>
+
+    <div class="explain">
+      <span class="label">產品線</span>
+      <h4>Gemini Omni Flash 今天上線，Omni Pro 即將推出</h4>
+      <p>「我們從影片開始，但隨時間 Omni 將能從任何輸入生成任何輸出——這一直是 Gemini 從一開始就設計為多模態的目標。」首發 <code>Gemini Omni Flash</code> 已在各產品上線。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 SYNTHID ===================== -->
+<section id="synthid" class="s-green">
+  <div class="container">
+    <p class="chapter">04 — Transparency</p>
+    <h2>內容透明：<br/>SynthID 已浮水印 <span class="hl">1,000 億</span>張圖片影片</h2>
+    <p class="lede">研究顯示，人們只有約四分之一的機率能正確辨識高品質的 deepfake 影片。透明度因此愈發關鍵。</p>
+
+    <div class="stat-grid">
+      <div class="stat-card green"><div class="big">1,000億</div><div class="label">已浮水印圖片/影片</div></div>
+      <div class="stat-card green"><div class="big">6 萬年</div><div class="label">音訊資產時長</div></div>
+      <div class="stat-card blue"><div class="big">3</div><div class="label">新加入夥伴</div><div class="note">OpenAI、Kakao、Eleven Labs</div></div>
+    </div>
+
+    <div class="explain green">
+      <span class="label">Content Credentials</span>
+      <h4>「這是 AI 生的還是相機拍的？」</h4>
+      <p>跨產品的內容溯源驗證，標示來源是 AI 還是相機、有無被生成式 AI 編輯。在 Search 和 Chrome 可「圈選搜尋」或「右鍵」直接問。Sundar 笑稱有張瘋傳的假圖「明顯是假的，我才不吃漢堡」。<strong>SynthID 浮水印聯盟擴大</strong>：繼 Nvidia 後，競爭對手 OpenAI、Kakao、Eleven Labs 今天加入。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 FLASH ===================== -->
+<section id="flash">
+  <div class="container">
+    <p class="chapter">05 — Gemini 3.5 Flash</p>
+    <h2>Gemini 3.5 Flash：<br/><span class="hl">前沿智慧 × 行動</span></h2>
+    <p class="lede">繼幾個月前的 Gemini 3 之後，3.5 Flash 是「結合前沿智慧與行動力」系列的第一款，專注於 agentic 寫程式、長時程任務、真實工作流程。</p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="big">4×</div><div class="label">輸出速度</div><div class="note">比其他前沿模型每秒輸出 token 快 4 倍</div></div>
+      <div class="stat-card green"><div class="big">↑↑</div><div class="label">GDPval 基準</div><div class="note">真實世界經濟價值任務大躍進</div></div>
+      <div class="stat-card yellow"><div class="big">½ 價</div><div class="label">成本</div><div class="note">不到同級前沿模型的一半價格</div></div>
+    </div>
+
+    <div class="explain yellow">
+      <span class="label">真金白銀的省錢效應</span>
+      <h4>把 80% 工作量換到 3.5 Flash → 年省 $10 億</h4>
+      <p>Google Cloud 頂級客戶每天處理約 1 兆 token。若將 80% 工作量從其他前沿模型轉到 3.5 Flash，<strong>每年可省超過 10 億美元</strong>。Google 內部每天已用掉 3 兆 token（3 月時還只有 5,000 億）。</p>
+    </div>
+
+    <div class="explain">
+      <span class="label">即將推出</span>
+      <h4>Gemini 3.5 Pro 下個月見</h4>
+      <p>Google 內部已在用，表現大幅提升。「給我們到下個月，就交到你手上。」</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 ANTIGRAVITY ===================== -->
+<section id="antigravity" class="s-red">
+  <div class="container">
+    <p class="chapter">06 — Varun Mohan · Anti-gravity 2.0</p>
+    <h2>Anti-gravity 2.0：<br/>叫 Agent 從零寫一套<span class="hl">作業系統</span></h2>
+    <p class="lede">「我們已從『幫你寫』的 AI 工具，進化到『幫你做』的 agent。」連 Sundar 上週都用 Anti-gravity 修了 Google 程式庫裡的一個 bug。</p>
+
+    <div class="demo red">
+      <span class="label">Live Demo · 壓力測試</span>
+      <h4>93 個子代理、12 小時、$1,000 以內，寫出能跑 Doom 的 OS</h4>
+      <p>用新版 Anti-gravity + Gemini 3.5 Flash 挑戰「從零打造作業系統」。Agent 非同步拆解計畫、用平行子代理執行、自己產生並跑測試：</p>
+      <p><strong>12 小時內，93 個子代理平行作業、發出 15,000+ 次模型請求、處理 26 億個 token</strong>，從空專案做到可運作的 OS 核心。這在 Gemini 3.1 Pro 上做不到，而靠 3.5 Flash 的效能與成本效益，整個過程消耗的 API 額度<strong>不到 $1,000</strong>。</p>
+      <p>排程器、記憶體管理、檔案系統——每一行程式碼都由自主 agent 團隊撰寫、稽核、測試。現場驗證：成功跑起 Doom。</p>
+    </div>
+
+    <div class="cards">
+      <div class="card red"><div class="ico">⌨️</div><h4>完整 CLI + SDK</h4><p>命令列、Anti-gravity SDK、Gemini 語音原生支援。</p></div>
+      <div class="card red"><div class="ico">🤖</div><h4>多 Agent 協作</h4><p>新核心原語：子代理（subagents）、hooks、非同步任務管理。</p></div>
+      <div class="card red"><div class="ico">⚡</div><h4>12× 加速</h4><p>Flash 在 Anti-gravity 裡優化到不只 4 倍、而是 <strong>12 倍</strong>快。</p></div>
+    </div>
+    <p>還用同樣方式做出了相片編輯套件、即時通訊 App、多人協作平台——「數天的工程縮成數小時，甚至數分鐘」。Anti-gravity 2.0 今天起全球所有人可用。</p>
+  </div>
+</section>
+
+<!-- ===================== 07 SPARK ===================== -->
+<section id="spark" class="s-yellow">
+  <div class="container">
+    <p class="chapter">07 — Josh Woodward · Gemini Spark</p>
+    <h2>Gemini Spark：<br/>24/7 的<span class="hl">個人 AI Agent</span></h2>
+    <p class="lede">你的個人 AI 代理，在你的指示下替你採取行動。跑在 Google Cloud 專屬虛擬機上、全天候運作——<em>對，你可以闔上筆電</em>。</p>
+
+    <div class="demo">
+      <span class="label">Live Demo · 語音多工</span>
+      <h4>用講話的速度，一次丟三個任務</h4>
+      <p>「① 找出所有跟 Sundar 的會議全標亮粉紅；② 寫信邀請新鄰居 John 全家來街區派對；③ 建文件列出學年結束前要幫孩子做的事，按截止日和優先序分類。」</p>
+      <p>Spark 把單一執行緒在背景拆成多個任務，還會生成檔案：Google Sheets 即時 RSVP 追蹤表（連動 Gmail 自動更新）、Google Slides 派對宣傳簡報，甚至從 Drive 抓出「社區管委會規定週五下午前不能搭充氣城堡」。</p>
+    </div>
+
+    <div class="explain yellow">
+      <span class="label">Skills + Ghostwriter</span>
+      <h4>可上傳你自己的「技能」</h4>
+      <p>用 <code>/ghostwriter</code> 讓信件聽起來像你本人寫的。你可以上傳從網路找到的喜愛技能。未來透過 <code>MCP</code> 串接第三方工具——例如看到行事曆上週六孩子有 T-ball 球賽，主動幫你在 Instacart 下單點心，還記得選不含堅果的。</p>
+    </div>
+
+    <div class="explain blue">
+      <span class="label">訂閱與定價</span>
+      <h4>新 $100/月 Ultra 方案，頂級從 $250 降到 $200</h4>
+      <p>本週先給信任測試者，下週對美國 Google AI Ultra 訂閱者開放 beta，之後也會進 Workspace 與 Enterprise。今夏 Spark 進 Chrome 成為「agentic 瀏覽器」；年底有手機 agent 基地 <strong>Android Halo</strong>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 SEARCH ===================== -->
+<section id="search">
+  <div class="container">
+    <p class="chapter">08 — Liz Reid &amp; Robby Stein · Search</p>
+    <h2>搜尋的重生：<br/>25 年來<span class="hl">最大改版</span></h2>
+    <p class="lede">AI Mode 升級到 Gemini 3.5，查詢量每季翻倍，上季搜尋查詢創歷史新高。Google 搜尋從「有 AI 功能」進化成「徹頭徹尾的 AI 搜尋」。</p>
+
+    <div class="feature-hl"><div class="num">01</div><div><h4>全新智慧搜尋框</h4><p>25 年來最大升級。會隨你的好奇心展開、用 AI 給超越自動完成的提問建議，支援跨模態（文字/圖片/檔案/影片）並一起推理。今天起推出。</p></div></div>
+    <div class="feature-hl"><div class="num">02</div><div><h4>AI Overviews + AI Mode 合一</h4><p>從問題、到主結果頁回答、到 AI Mode 追問無縫銜接，上下文跟著走。今天起全球桌機與行動上線。</p></div></div>
+    <div class="feature-hl"><div class="num">03</div><div><h4>搜尋資訊代理（24/7）</h4><p>範例：「P/E 低於 15、正現金流、低負債的大型生技股」→ agent 連即時財經資料、設觸發條件、變動就推播。租屋、球鞋聯名發售通知都行。今夏推出。</p></div></div>
+
+    <div class="demo">
+      <span class="label">Demo · Generative UI</span>
+      <h4>搜尋即時「寫程式」幫你客製介面</h4>
+      <p>把 Anti-gravity + 3.5 Flash 的寫程式能力放進搜尋，為你的問題當場客製介面。問「黑洞如何影響時空？」→ AI overview 裡得到<strong>互動式視覺化</strong>；追問雙黑洞重力波 → 即時生成可調參數（軌道間距、質量比）的全新互動視覺。</p>
+      <p>原理：3.5 Flash 從零規劃回應、設計版面、決定要建哪些元件、研究、部署程式碼，透過 Anti-gravity 在安全容器中讀寫檔案、執行程式。今夏免費對所有人開放。</p>
+    </div>
+
+    <div class="explain">
+      <span class="label">Stateful Mini-Apps</span>
+      <h4>在搜尋裡建「你自己的小 App」</h4>
+      <p>Robby 現場做出一個「週末家庭規劃器」：考量行車時間、天氣，知道他有兩個孩子（愛動物、老大在學西洋棋），連動 Gmail/Photos/Calendar，還能加「週五約會夜」、分享給太太 Danielle 同步行事曆。適合婚禮籌備、搬家這種長期任務。今夏先給訂閱者。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 COMMERCE ===================== -->
+<section id="commerce" class="s-green">
+  <div class="container">
+    <p class="chapter">09 — Vidhya Srinivasan · Agentic Commerce</p>
+    <h2>代理商務：<br/>給 AI 一套<span class="hl">能買東西的協定</span></h2>
+    <p class="lede">人們每天在 Google 購物超過 10 億次。Shopping Graph 現有超過 <strong>600 億筆</strong>商品。代理商務的三塊基石今天揭曉。</p>
+
+    <div class="feature-hl"><div class="num">①</div><div><h4>UCP — 通用商務協定</h4><p>「UCP 之於代理商務，就像 HTTP 之於網路」——開源標準，讓 agent 跨整個購物旅程（研究→結帳→追蹤）用同一種語言。創始夥伴外，<strong>Amazon、Meta、Microsoft、Salesforce、Stripe</strong> 加入。「可能是我們第一次大家都同意一件事。」即將擴及飯店、外送、YouTube，以及加拿大/澳洲/英國。</p></div></div>
+    <div class="feature-hl"><div class="num">②</div><div><h4>AP2 — 代理付款協定</h4><p>解決「它會不會自己亂買東西？」的疑慮。兩大支柱：<strong>設界線</strong>（指定品牌、產品、預算上限，符合才買）+ <strong>可問責</strong>（你、商家、金流之間可驗證的防竄改數位授權，留下永久數位憑證）。先從 Gemini Spark 開始。</p></div></div>
+    <div class="feature-hl"><div class="num">③</div><div><h4>Universal Cart — 通用購物車</h4><p>跨商家跨服務。在搜尋、Gemini、YouTube、Gmail 都能加入。加入後背景找優惠、追價格、缺貨通知。會<strong>智慧推理</strong>：你組第一台 PC 加了主機板，它發現跟你選的處理器腳位不合並建議替代品。靠 Google Wallet 自動找出你各張卡的隱藏優惠。今夏在美國的搜尋與 Gemini App 推出。</p></div></div>
+  </div>
+</section>
+
+<!-- ===================== 10 GEMINI APP ===================== -->
+<section id="app" class="s-purple">
+  <div class="container">
+    <p class="chapter">10 — Gemini App Redesign</p>
+    <h2>Gemini App 改頭換面：<br/><span class="hl">Neural Expressive</span> 設計語言</h2>
+    <p class="lede">Gemini App 已在 230 國、70 種語言上線，是全球可用範圍最廣的 AI 系統。NotebookLM 已被用來建立超過 15 億個筆記/podcast/簡報。今天三大更新（外加一個彩蛋）。</p>
+
+    <div class="cards">
+      <div class="card purple"><div class="ico">🎨</div><span class="tag">更新 1</span><h4>Neural Expressive</h4><p>全新設計語言：流暢動畫、鮮明色彩、新字體、觸覺回饋。回應不再是一面牆的文字，而是即時排版的互動圖、時間軸、嵌入影片。今起全球 Android/iOS/Web 上線，可選地區口音。</p></div>
+      <div class="card purple"><div class="ico">🎬</div><span class="tag">更新 2</span><h4>Omni 進駐 App</h4><p>付費訂閱者今天就能用，任意組合文字/圖片/影片創作。「影片版的 Nano Banana 時刻來了。」Omni 懂動作的物理，把效果智慧疊進真實世界。</p></div>
+      <div class="card purple"><div class="ico">📋</div><span class="tag">更新 3</span><h4>Daily Brief 每日簡報</h4><p>開箱即用 agent：整合信箱、行事曆、待辦，按主題整理、建議下一步，做成可快速瀏覽的晨間摘要。今起美國 Plus/Pro/Ultra 推出。</p></div>
+    </div>
+
+    <div class="demo purple">
+      <span class="label">Live Demo · Mac App 彩蛋</span>
+      <h4>選檔案 → 長按 fn 鍵 → 用講的寫信</h4>
+      <p>上月推出的 Mac OS 原生 App（小團隊用 Anti-gravity 在 100 天內做 100+ 功能）。在 Finder 選取狗狗的 PDF/發票圖 → 長按 fn 口述「幫我訂寄宿，週四…不對週五開始」→ Gemini 讀懂多模態檔案、做成表格、還<strong>自動修正口誤</strong>的「週四改週五」。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11 CREATIVE ===================== -->
+<section id="creative" class="s-red">
+  <div class="container">
+    <p class="chapter">11 — Suz Chamber · Creative Tools</p>
+    <h2>創作工具：<br/>Pics、Stitch、Flow、Flow Music</h2>
+    <p class="lede">「真正的突破不是技術，是你拿它做什麼。」四款工具縮短「有想法」到「做出來」的距離。</p>
+
+    <div class="cards">
+      <div class="card red"><div class="ico">🖼️</div><span class="tag">Google Pics</span><h4>Workspace 修圖工具</h4><p>以 Nano Banana 為底，更多創作控制。理解元素關係：hover 移除、縮放、加字編輯、一鍵翻譯。今夏推出，輸出皆有 SynthID。</p></div>
+      <div class="card red"><div class="ico">🧩</div><span class="tag">Stitch</span><h4>用想法的速度設計 UI</h4><p>把粗略想法變成漂亮 UI。過去一年全世界用它生成超過 <strong>1 億個 UI 畫面</strong>。一句 prompt 即時生成、可語音協作微調、匯出程式碼或一鍵上線。今起全球推出。</p></div>
+      <div class="card red"><div class="ico">🎞️</div><span class="tag">Google Flow</span><h4>影片 Agent</h4><p>過去一次只能跑一個 prompt，現在 agent 一次多動作：單張圖 → 16 支不同角度影片；批次把整組場景從清晨改成深夜（天空變黑、車燈亮起）。</p></div>
+      <div class="card red"><div class="ico">🎵</div><span class="tag">Flow Music</span><h4>音樂創作</h4><p>把腦中鋼琴 riff 錄進去，prompt「R&amp;B + 女聲」生成 demo 引導樂團。Flow Tools 可 vibe code 任何客製創作工具。今天全部上線。</p></div>
+    </div>
+
+    <div class="explain red">
+      <span class="label">小商家故事 · WorkOnward</span>
+      <h4>從找洗碗工到打造招聘平台</h4>
+      <p>韓裔餐廳老闆 Holly 用 Gemini 處理菜單、行銷、庫存，再用 Anti-gravity + Stitch 重建官網。某次急需洗碗工成了她的「啊哈時刻」——她做出包容性招聘平台 WorkOnward（可純文字貼職缺、自動翻譯），現已服務紐約市逾 13,000 人。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 GLASSES ===================== -->
+<section id="glasses" class="s-green">
+  <div class="container">
+    <p class="chapter">12 — Shahram Izadi · Android XR</p>
+    <h2>智慧眼鏡：<br/>把 Gemini <span class="hl">戴在身上</span></h2>
+    <p class="lede">Android XR 平台與 Samsung 共建、為 Qualcomm Snapdragon 優化。兩種連手機的 AI 眼鏡，全天候免持協助。</p>
+
+    <div class="cards">
+      <div class="card blue"><div class="ico">👓</div><span class="tag">顯示眼鏡</span><h4>鏡片內小螢幕</h4><p>需要時把資訊顯示在眼前：Uber 接送資訊、旅行即時翻譯，還能用 Create My Widget 做可一瞥的元素。今年稍晚擴大信任測試。</p></div>
+      <div class="card green"><div class="ico">🎧</div><span class="tag">音訊眼鏡 · 今秋</span><h4>把 Gemini 私密說進耳朵</h4><p>不靠螢幕，全天候語音協助：聽音樂、拍照、通話、操作手機 App，免掏口袋。相容 Android 與 iOS。</p></div>
+    </div>
+
+    <div class="explain green">
+      <span class="label">合作夥伴全明星陣容</span>
+      <h4>Gentle Monster + Warby Parker + Samsung</h4>
+      <p>頂級眼鏡設計品牌 <strong>Gentle Monster</strong> 與 <strong>Warby Parker</strong> 操刀外型，<strong>Samsung</strong> 負責工程與裝置。「不隱藏技術，而是頌揚它。」這是今秋更大系列的前兩款設計。</p>
+    </div>
+
+    <div class="demo green">
+      <span class="label">Live Demo · 現場實機</span>
+      <h4>不掏手機，全程用問的</h4>
+      <p>「導航到我上週跟 Gianna 碰面的地方」→ Gemini 設路線到 Redwood Grove，主動問要不要順路買冷萃。「幫我下平常的單」→ 透過 DoorDash 在口袋裡的手機自動點完 Nitro 冷萃等確認（加 20% 小費）。</p>
+      <p>壓軸：「幫觀眾拍照變卡通，天空加寫著 Google IO 2026 的飛艇」——Nano Banana on glasses，幾秒後在手錶上看到無縫預覽。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 SCIENCE ===================== -->
+<section id="science">
+  <div class="container">
+    <p class="chapter">13 — Demis Hassabis · AI for Science &amp; Safety</p>
+    <h2>AI for Science：<br/>用 AI 加速<span class="hl">每一個科學領域</span></h2>
+    <p class="lede">「我做 AI 一輩子的原因，是把它視為推進科學與理解世界的終極工具。」這個夢想正在成真。</p>
+
+    <div class="cards">
+      <div class="card red"><div class="ico">🛡️</div><span class="tag">CodeMender</span><h4>程式碼安全 Agent</h4><p>自動找出並修復關鍵軟體漏洞。網路安全是當前最受關注的風險之一，今天邀請專家測試新的 CodeMender API。</p></div>
+      <div class="card green"><div class="ico">🔬</div><span class="tag">Gemini for Science</span><h4>加速研究</h4><p>追蹤新論文、把研究目標轉成程式碼、生成新假說。AI 模擬將成為理解過於複雜系統的關鍵。</p></div>
+      <div class="card blue"><div class="ico">🌍</div><span class="tag">AlphaEarth</span><h4>地球的數位分身</h4><p>最接近「地球數位孿生」的東西，協助處理森林砍伐、糧食安全。</p></div>
+      <div class="card yellow"><div class="ico">🌀</div><span class="tag">WeatherNext</span><h4>更準的天氣預測</h4><p>比傳統系統更快更準預測颶風路徑。2025 年提前 3 天預測 5 級颶風襲擊牙買加，<strong>救了人命</strong>。</p></div>
+    </div>
+
+    <div class="explain green">
+      <span class="label">生醫模型 · 解決所有疾病</span>
+      <h4>AlphaFold、AlphaGenome、Isomorphic Labs</h4>
+      <p>AlphaFold 與 AlphaGenome 已是數百萬科學家的標準工具——Demis 稱之為「數位速度的科學」。<strong>Isomorphic Labs</strong> 建模分子交互作用加速新藥開發，已進入<strong>臨床前階段</strong>，含免疫疾病與癌症的潛在療法。「目標：有朝一日解決所有疾病——幾年前看似不可能，但我真心相信現在已在可及範圍。」</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 AGI ===================== -->
+<section id="agi" class="s-yellow">
+  <div class="container">
+    <p class="chapter">14 — The Vision</p>
+    <h2>AGI 已在地平線上</h2>
+    <div class="pullquote">
+      AGI 現在已在地平線上，它將是人類發明過最深遠、最有影響力的技術。
+      如果建造得當，它能推動人類進步與繁榮，超越我們的想像。
+      <cite>Demis Hassabis · Google I/O 2026 閉幕</cite>
+    </div>
+    <div class="quote-en">
+      "When we look back at this time, I think we will realize that we were standing in the foothills of the singularity."
+      <span class="zh">當我們回望此刻，我想我們會意識到：我們正站在「奇點」的山腳下。</span>
+    </div>
+    <p>Demis 把這項技術形容為「人類創造力的力量倍增器」，將開啟科學發現的「新黃金時代」，改善每一個地方、每一個人的生活。但他也強調這是「巨大的承諾，也是<strong>巨大的責任</strong>」——必須清醒看待挑戰，用所有工具確保 agentic 系統與 AGI 本身的安全。</p>
+  </div>
+</section>
+
+<!-- ===================== 15 TIMELINE ===================== -->
+<section id="timeline" class="s-green">
+  <div class="container">
+    <p class="chapter">15 — Ship Schedule</p>
+    <h2>上線時程速查表</h2>
+    <p class="lede">這場 keynote 發表的東西，什麼時候輪到你用？</p>
+    <table class="timeline-table">
+      <thead><tr><th>產品 / 功能</th><th>狀態</th><th>對象</th></tr></thead>
+      <tbody>
+        <tr><td>Gemini 3.5 Flash / Omni Flash</td><td><span class="ship ship-now">今天</span></td><td>所有產品 &amp; API</td></tr>
+        <tr><td>Anti-gravity 2.0（含 CLI/SDK）</td><td><span class="ship ship-now">今天</span></td><td>全球所有人</td></tr>
+        <tr><td>Neural Expressive 改版</td><td><span class="ship ship-now">今天</span></td><td>全球 Android/iOS/Web</td></tr>
+        <tr><td>AI 搜尋（Overviews+AI Mode 合一）</td><td><span class="ship ship-now">今天</span></td><td>全球桌機 &amp; 行動</td></tr>
+        <tr><td>Gemini Omni（App 內）</td><td><span class="ship ship-now">今天</span></td><td>Plus/Pro/Ultra</td></tr>
+        <tr><td>Daily Brief 每日簡報</td><td><span class="ship ship-now">今天</span></td><td>美國 Plus/Pro/Ultra</td></tr>
+        <tr><td>Stitch 新功能 / Flow + Flow Music</td><td><span class="ship ship-now">今天</span></td><td>全球</td></tr>
+        <tr><td>SynthID（OpenAI/Kakao/Eleven Labs）</td><td><span class="ship ship-now">今天</span></td><td>跨產業</td></tr>
+        <tr><td>Gemini Spark</td><td><span class="ship ship-soon">本週→下週</span></td><td>測試者→美國 Ultra beta</td></tr>
+        <tr><td>Gemini 3.5 Pro / Omni Pro</td><td><span class="ship ship-soon">下個月/即將</span></td><td>全部</td></tr>
+        <tr><td>Docs Live / Ask YouTube</td><td><span class="ship ship-soon">今夏</span></td><td>Pro/Ultra（美國先）</td></tr>
+        <tr><td>Generative UI（搜尋客製介面）</td><td><span class="ship ship-soon">今夏</span></td><td>所有人，免費</td></tr>
+        <tr><td>搜尋資訊代理</td><td><span class="ship ship-soon">今夏</span></td><td>所有人</td></tr>
+        <tr><td>Universal Cart（UCP/AP2）</td><td><span class="ship ship-soon">今夏</span></td><td>美國搜尋 &amp; Gemini App</td></tr>
+        <tr><td>Google Pics</td><td><span class="ship ship-soon">今夏</span></td><td>Workspace</td></tr>
+        <tr><td>Spark 進 Chrome / Mac App 語音</td><td><span class="ship ship-soon">今夏</span></td><td>—</td></tr>
+        <tr><td>AI 音訊眼鏡</td><td><span class="ship ship-later">今秋</span></td><td>相容 Android &amp; iOS</td></tr>
+        <tr><td>Android Halo / 顯示眼鏡擴大測試</td><td><span class="ship ship-later">今年稍晚</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== GLOSSARY ===================== -->
+<section id="glossary" class="glossary">
+  <div class="wide">
+    <p class="eyebrow">Reference · 名詞速查</p>
+    <h2>關鍵名詞與產品對照</h2>
+    <p class="lede">看懂這場 keynote 需要的詞彙。</p>
+    <dl class="glossary-grid">
+      <div class="term"><dt>Gemini Omni</dt><dd>Demis 發表的「萬物生成」世界模型，結合 VO/Nano Banana/Genie，具直覺物理。首發 Omni Flash，Omni Pro 即將推出。</dd></div>
+      <div class="term"><dt>Gemini 3.5 Flash</dt><dd>前沿智慧 + 行動的快速模型，比其他前沿模型快 4 倍（Anti-gravity 內 12 倍）、不到一半價格。</dd></div>
+      <div class="term"><dt>Anti-gravity 2.0</dt><dd>Agent 優先的獨立桌面開發應用。Demo 中 93 個子代理 12 小時、$1,000 內寫出能跑 Doom 的 OS。</dd></div>
+      <div class="term"><dt>Gemini Spark</dt><dd>跑在 Google Cloud 專屬 VM 的 24/7 個人 AI 代理，可上傳 skills、透過 MCP 串接工具。</dd></div>
+      <div class="term"><dt>Agent / Agentic</dt><dd>「代理」。AI 不只回答，而是在你指示下主動採取行動、執行多步驟任務。本場核心主軸。</dd></div>
+      <div class="term"><dt>UCP</dt><dd>Universal Commerce Protocol，通用商務協定。「代理商務的 HTTP」，Amazon/Meta/Microsoft/Salesforce/Stripe 加入。</dd></div>
+      <div class="term"><dt>AP2</dt><dd>Agent Payments Protocol，代理付款協定。讓 AI 在你設的界線與可問責機制下安全付款，先從 Spark 起。</dd></div>
+      <div class="term"><dt>Universal Cart</dt><dd>跨商家/服務的智慧購物車，背景找優惠、追價、缺貨通知，能推理零件相容性（如 PC 腳位）。</dd></div>
+      <div class="term"><dt>Generative UI</dt><dd>搜尋用 agentic 寫程式能力，為你的問題即時客製動態介面與互動視覺（如黑洞）。</dd></div>
+      <div class="term"><dt>SynthID</dt><dd>Google 的 AI 內容隱形浮水印，已標記 1,000 億張圖片影片、6 萬年音訊。</dd></div>
+      <div class="term"><dt>Content Credentials</dt><dd>內容溯源驗證，跨產品標示內容是 AI 生成還是相機拍攝、有無被 AI 編輯。</dd></div>
+      <div class="term"><dt>Neural Expressive</dt><dd>Gemini App 全新設計語言：流暢動畫、鮮明色彩、新字體、觸覺回饋。</dd></div>
+      <div class="term"><dt>Nano Banana</dt><dd>Google 的圖像編輯模型，過去一年生成 500 億張圖。Omni 把同樣體驗帶到影片。</dd></div>
+      <div class="term"><dt>Stitch</dt><dd>Google 的 UI 設計工具，一年生成 1 億個 UI 畫面。一句 prompt 生成可上線網站。</dd></div>
+      <div class="term"><dt>TPU 8t / 8i</dt><dd>第八代張量處理器：8t 訓練（算力 3 倍）、8i 推論（低延遲）。可調度 100 萬+ 顆。</dd></div>
+      <div class="term"><dt>WeatherNext</dt><dd>Google 全球天氣預測 AI，2025 年提前 3 天準確預測 5 級颶風襲牙買加。</dd></div>
+      <div class="term"><dt>AlphaFold / AlphaGenome</dt><dd>DeepMind 生醫模型，數百萬科學家的標準研究工具。</dd></div>
+      <div class="term"><dt>Isomorphic Labs</dt><dd>Google 旗下新藥研發公司，用 AI 建模分子交互，已進臨床前階段（免疫疾病、癌症）。</dd></div>
+      <div class="term"><dt>NotebookLM</dt><dd>Google 的研究筆記工具，已建立 15 億個筆記/podcast/簡報。</dd></div>
+      <div class="term"><dt>Android Halo</dt><dd>手機上專屬的 agent 基地，今年稍晚推出。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>本份完整解析整理自 Google I/O 2026 官方主題演講（英文逐字稿）</p>
+    <p class="credit">講者：Sundar Pichai · Demis Hassabis · Varun Mohan · Josh Woodward · Liz Reid · Robby Stein · Vidhya Srinivasan · Suz Chamber · Shahram Izadi　·　整理日期 2026/05/19</p>
+    <p style="margin-top:14px;font-size:11px;opacity:0.6;">本文為主題演講內容之中文整理，產品名稱與功能以 Google 官方公告為準。</p>
+  </div>
+</footer>
+
+</body>
+</html>
